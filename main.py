@@ -21,6 +21,10 @@ def view():
     data = load_data()
     return data
 
+@app.get("/t&c")
+def terms_and_conditions():
+    return {"message": "Terms and Conditions: By using this API, you agree to the terms and conditions outlined in our documentation. Please read them carefully before proceeding."}
+
 # Path parameter are used to retrieve specific patient records based on their unique ID.
 @app.get("/patient/{patient_id}")
 def view_patient(patient_id: str = Path(..., description="The ID of the patient to retrieve", example="P001")):
