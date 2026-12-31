@@ -29,7 +29,7 @@ class Patient(BaseModel):
         return value.upper()
 
 
-    @field_validator('age', mode='before')  # before means that the validation will be done before the value is assigned to the field, whereas after means that the validation will be done after the value is assigned to the field.
+    @field_validator('age', mode='before')  # before means that the validation will be done before the value is assigned to the field (before type conversion), whereas after means that the validation will be done after the value is assigned to the field.
     @classmethod
     def validate_age(cls, value):
         if 0 < value < 100:
