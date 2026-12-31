@@ -12,6 +12,8 @@ class Patient(BaseModel):
     allergies: Optional[List[str]] = None
     contact_details: Dict[str, str]
 
+
+    # computed_field is used to define a property that is computed based on other fields in the model. It allows you to define a property that is not stored in the database but can be computed based on other fields in the model.
     @computed_field
     @property
     def bmi(self) -> float:
